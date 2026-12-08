@@ -51,6 +51,10 @@ struct SamplesView: View {
     // by title) right away.
     @AppStorage(SampleTitleStore.key) private var customTitlesJSON: String = ""
 
+    private var generatableLanguages: [SupportedLanguage] {
+        enabledLanguages.filter(SampleTextGenerator.supports)
+    }
+
     private var enabledLanguages: [SupportedLanguage] {
         let enabled = AppSettings.languages(from: enabledLanguagesRaw)
         return SupportedLanguage.allCases.filter { enabled.contains($0) }
@@ -293,7 +297,9 @@ struct SamplesView: View {
                 // Languages" screen can't stay selected underneath it.
                 let fallback = AppSettings.preferredDefaultLanguage(enabledLanguages: enabledLanguages)
                 if !enabledLanguages.contains(pendingLanguage) { pendingLanguage = fallback }
-                if !enabledLanguages.contains(pendingGenerateLanguage) { pendingGenerateLanguage = fallback }
+                if !generatableLanguages.contains(pendingGenerateLanguage) {
+                    pendingGenerateLanguage = AppSettings.preferredDefaultLanguage(enabledLanguages: generatableLanguages)
+                }
                 if !enabledLanguages.contains(pendingRecordLanguage) { pendingRecordLanguage = fallback }
                 if !enabledLanguages.contains(pendingTextSampleLanguage) { pendingTextSampleLanguage = fallback }
             }
@@ -417,16 +423,21 @@ struct SamplesView: View {
         NavigationStack {
             Form {
                 Section {
-                    Picker("Language", selection: $pendingGenerateLanguage) {
-                        ForEach(enabledLanguages, id: \.self) { language in
-                            Text(language.displayName).tag(language)
+                    if generatableLanguages.isEmpty {
+                        Text("Sample generation isn't available in the languages you've turned on.")
+                            .foregroundStyle(.secondary)
+                    } else {
+                        Picker("Language", selection: $pendingGenerateLanguage) {
+                            ForEach(generatableLanguages, id: \.self) { language in
+                                Text(language.displayName).tag(language)
+                            }
                         }
+                        .pickerStyle(.inline)
                     }
-                    .pickerStyle(.inline)
                 } header: {
                     Text("What language would you like the sample in?")
                 } footer: {
-                    Text("A short, simple practice paragraph will be generated on-device — no recording or file needed.")
+                    Text("A short, simple practice paragraph will be generated on-device — no recording or file needed. Only languages Apple's on-device model supports are listed. For other languages, add your own text, recording, or photo.")
                 }
             }
             .safeAreaInset(edge: .bottom) {
@@ -443,6 +454,7 @@ struct SamplesView: View {
                         isGenerateLanguageSheetPresented = false
                         Task { await generateSample() }
                     }
+                    .disabled(generatableLanguages.isEmpty)
                 }
             }
         }
@@ -450,7 +462,7 @@ struct SamplesView: View {
     }
 
     private func presentGenerateLanguageSheet() {
-        pendingGenerateLanguage = AppSettings.preferredDefaultLanguage(enabledLanguages: enabledLanguages)
+        pendingGenerateLanguage = AppSettings.preferredDefaultLanguage(enabledLanguages: generatableLanguages)
         isGenerateLanguageSheetPresented = true
     }
 

@@ -23,11 +23,6 @@ options:
     iOS: "26.0"
   developmentLanguage: en
 
-packages:
-  NavajoKit:
-    url: https://github.com/ncubeeight/navajokit-new
-    branch: main
-
 settingGroups:
   signing:
     CODE_SIGN_STYLE: Automatic
@@ -70,7 +65,7 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.ncubeeight.dejaentendu
         MARKETING_VERSION: "1.2"
-        CURRENT_PROJECT_VERSION: "49"
+        CURRENT_PROJECT_VERSION: "50"
         TARGETED_DEVICE_FAMILY: "1,2"
         SUPPORTS_MACCATALYST: YES
         DERIVE_MACCATALYST_PRODUCT_BUNDLE_IDENTIFIER: NO
@@ -78,7 +73,6 @@ targets:
     dependencies:
       - target: AddToDejaEntendu
         embed: true
-      - package: NavajoKit
 
   AddToDejaEntendu:
     type: app-extension
@@ -110,7 +104,7 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.ncubeeight.dejaentendu.share
         MARKETING_VERSION: "1.2"
-        CURRENT_PROJECT_VERSION: "49"
+        CURRENT_PROJECT_VERSION: "50"
         SKIP_INSTALL: "YES"
         TARGETED_DEVICE_FAMILY: "1,2"
         SUPPORTS_MACCATALYST: YES

@@ -12,7 +12,7 @@ import PDFKit
 /// own from the Custom Glossary page. The connected dictionary's language
 /// also becomes the default pre-selected language for new Samples (see
 /// AppSettings.preferredDefaultLanguage). If the file is in a language the
-/// app doesn't list — Navajo, say — choosing "Other language…" adds it as
+/// app doesn't list — Hawaiian, say — choosing "Other language…" adds it as
 /// a new language that then appears in Settings' "Languages shown on
 /// import" like any other, where it can be toggled on and off.
 ///
@@ -121,7 +121,7 @@ struct ConnectLocalDictionaryView: View {
                     }
                 }
                 if choice == .other {
-                    TextField("Language name (e.g. Navajo)", text: $otherLanguageName)
+                    TextField("Language name (e.g. Hawaiian)", text: $otherLanguageName)
                         .autocorrectionDisabled()
                 }
             } footer: {

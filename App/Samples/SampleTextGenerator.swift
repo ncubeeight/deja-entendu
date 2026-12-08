@@ -41,6 +41,13 @@ enum SampleTextGenerator {
         "someone watering plants on a balcony in the morning",
     ]
 
+    /// The model will attempt any language it's asked for, but text in one
+    /// it doesn't officially support reads poorly to native speakers, so
+    /// only supported languages are offered.
+    static func supports(_ language: SupportedLanguage) -> Bool {
+        SystemLanguageModel.default.supportsLocale(language.locale)
+    }
+
     static func generateParagraph(language: SupportedLanguage) async throws -> String {
         let model = SystemLanguageModel.default
 

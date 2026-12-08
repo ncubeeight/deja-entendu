@@ -10,7 +10,7 @@ import NaturalLanguage
 ///   launch by LanguageDiscovery and stored in DiscoveredLanguageStore — so
 ///   a language Apple adds later shows up without an app update.
 /// - Custom: languages the user added by connecting a dictionary in a
-///   language nothing else lists (CustomLanguageStore), e.g. Navajo.
+///   language nothing else lists (CustomLanguageStore).
 struct SupportedLanguage: Hashable, Sendable, Codable, CaseIterable {
     let rawValue: String
 
@@ -61,13 +61,6 @@ struct SupportedLanguage: Hashable, Sendable, Codable, CaseIterable {
     static let estonian = SupportedLanguage(builtIn: "estonian")
     static let polish = SupportedLanguage(builtIn: "polish")
     static let arabic = SupportedLanguage(builtIn: "arabic")
-    /// Built in because NavajoKit (see NavajoSupport) supplies word meanings
-    /// and read-aloud that no Apple framework offers. Keeps the raw value
-    /// "Other language…" → "Navajo" used to create, so Samples and terms
-    /// already tagged Navajo stay tagged. Still counts as `isCustom` — Apple
-    /// has no speech, photo-text or model support for it.
-    static let navajo = SupportedLanguage(builtIn: "custom:navajo")
-
     static let builtIns: [SupportedLanguage] = [
         .chineseTraditional,
         .chineseSimplified,
@@ -111,13 +104,12 @@ struct SupportedLanguage: Hashable, Sendable, Codable, CaseIterable {
         .finnish,
         .estonian,
         .polish,
-        .arabic,
-        .navajo
+        .arabic
     ]
 
     /// Built-in languages plus any the user added by connecting a
-    /// dictionary in a language not listed above (see CustomLanguageStore) —
-    /// e.g. Navajo. Read fresh each time so a newly added language shows up
+    /// dictionary in a language not listed above (see CustomLanguageStore).
+    /// Read fresh each time so a newly added language shows up
     /// in every picker/Settings list immediately.
     static var allCases: [SupportedLanguage] {
         builtIns + DiscoveredLanguageStore.load() + CustomLanguageStore.load()
@@ -391,11 +383,10 @@ struct SupportedLanguage: Hashable, Sendable, Codable, CaseIterable {
         case .estonian: "Estonian"
         case .polish: "Polish"
         case .arabic: "Arabic"
-        case .navajo: "Navajo"
         default:
             DiscoveredLanguageStore.record(forRawValue: rawValue)?.name
                 ?? CustomLanguageStore.name(forRawValue: rawValue)
-                ?? rawValue
+                ?? (isCustom ? rawValue.dropFirst(CustomLanguageStore.prefix.count).capitalized : rawValue)
         }
     }
 
@@ -455,13 +446,8 @@ enum CustomLanguageStore {
         return records
     }
 
-    /// Skips records that are now built in (Navajo, added this way before
-    /// it was built in) so they aren't listed twice.
     static func load() -> [SupportedLanguage] {
-        let builtIn = Set(SupportedLanguage.builtIns.map(\.rawValue))
-        return records()
-            .filter { !builtIn.contains($0.rawValue) }
-            .map { SupportedLanguage(customRawValue: $0.rawValue) }
+        records().map { SupportedLanguage(customRawValue: $0.rawValue) }
     }
 
     static func name(forRawValue rawValue: String) -> String? {
