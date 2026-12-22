@@ -30,8 +30,14 @@ jobs:
         with:
           name: mac-screenshots
           path: shots
+      # For reading the images where artifact downloads are blocked. Logs can
+      # lose lines, so each one is numbered and the whole set is sent twice.
       - name: Print captures as base64
         if: always()
         run: |
-          rm -f shots/uidriver shots/retina
-          tar czf - shots | base64 -b 4000 | sed 's/^/SHOT:/'
+          cd shots
+          COPYFILE_DISABLE=1 tar cf ../shots.tar *.png
+          echo "SHA:$(shasum -a 256 ../shots.tar | cut -d' ' -f1)"
+          base64 -b 2000 -i ../shots.tar | awk '{print "SHOT:" NR ":" $0}' > ../lines.txt
+          echo "COUNT:$(wc -l < ../lines.txt | tr -d ' ')"
+          cat ../lines.txt; sleep 2; cat ../lines.txt
