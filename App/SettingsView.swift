@@ -171,7 +171,7 @@ struct LanguageTogglesSection: View {
         ) {
             Button("OK", role: .cancel) {}
         } message: {
-            Text("Please import the language pack for this language when phone has wi-fi coverage.")
+            Text("Please import the language pack for this language when you have a Wi-Fi connection.")
         }
     }
 

@@ -343,6 +343,13 @@ struct SamplesView: View {
                 Label("Delete", systemImage: "trash")
             }
         }
+        .macContextMenu {
+            Button(role: .destructive) {
+                delete(sample)
+            } label: {
+                Label("Delete", systemImage: "trash")
+            }
+        }
     }
 
     private func delete(_ sample: AnySample) {

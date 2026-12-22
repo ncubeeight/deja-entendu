@@ -83,6 +83,13 @@ struct CustomGlossaryView: View {
                                 Label("Disconnect", systemImage: "trash")
                             }
                         }
+                        .macContextMenu {
+                            Button(role: .destructive) {
+                                dictionaryToDisconnect = dictionary
+                            } label: {
+                                Label("Disconnect", systemImage: "trash")
+                            }
+                        }
                     }
                 } header: {
                     Text("Connected Dictionaries")
@@ -236,6 +243,18 @@ struct GlossaryTermsView: View {
                     .tint(.accentColor)
                 }
                 .swipeActions(edge: .trailing) {
+                    Button(role: .destructive) {
+                        delete(entry)
+                    } label: {
+                        Label("Delete", systemImage: "trash")
+                    }
+                }
+                .macContextMenu {
+                    Button {
+                        addToVocabulary([entry])
+                    } label: {
+                        Label("Add to Vocabulary", systemImage: "text.book.closed")
+                    }
                     Button(role: .destructive) {
                         delete(entry)
                     } label: {

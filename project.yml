@@ -52,7 +52,7 @@ targets:
           - UIInterfaceOrientationPortraitUpsideDown
           - UIInterfaceOrientationLandscapeLeft
           - UIInterfaceOrientationLandscapeRight
-        NSSpeechRecognitionUsageDescription: "Used to transcribe your Mandarin practice recordings on-device."
+        NSSpeechRecognitionUsageDescription: "Used to transcribe your language practice recordings on-device."
         NSMicrophoneUsageDescription: "Used to record audio samples of the language you're studying."
         ITSAppUsesNonExemptEncryption: false
         LSApplicationCategoryType: public.app-category.education
@@ -63,6 +63,9 @@ targets:
           - group.com.ncubeeight.dejaentendu
     settings:
       base:
+        # The Mac (Catalyst) build has its own entitlements: the Mac App Store
+        # requires App Sandbox, and the sandbox needs explicit grants iOS doesn't.
+        "CODE_SIGN_ENTITLEMENTS[sdk=macosx*]": App/DejaEntendu-macOS.entitlements
         PRODUCT_BUNDLE_IDENTIFIER: com.ncubeeight.dejaentendu
         MARKETING_VERSION: "1.2"
         CURRENT_PROJECT_VERSION: "50"
@@ -102,6 +105,7 @@ targets:
           - group.com.ncubeeight.dejaentendu
     settings:
       base:
+        "CODE_SIGN_ENTITLEMENTS[sdk=macosx*]": ShareExtension/AddToDejaEntendu-macOS.entitlements
         PRODUCT_BUNDLE_IDENTIFIER: com.ncubeeight.dejaentendu.share
         MARKETING_VERSION: "1.2"
         CURRENT_PROJECT_VERSION: "50"

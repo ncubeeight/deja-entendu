@@ -93,6 +93,13 @@ struct VocabularyListView: View {
                         Label("Delete", systemImage: "trash")
                     }
                 }
+                .macContextMenu {
+                    Button(role: .destructive) {
+                        delete(entry)
+                    } label: {
+                        Label("Delete", systemImage: "trash")
+                    }
+                }
             }
         }
         .navigationTitle("Vocabulary")

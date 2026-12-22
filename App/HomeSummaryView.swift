@@ -260,6 +260,13 @@ struct HomeSummaryView: View {
                                 .contentShape(Rectangle())
                             }
                             .buttonStyle(.plain)
+                            .macContextMenu {
+                                Button(role: .destructive) {
+                                    delete(sample)
+                                } label: {
+                                    Label("Delete", systemImage: "trash")
+                                }
+                            }
                         }
                     }
                 }
