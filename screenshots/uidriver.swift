@@ -3,6 +3,7 @@
 //   uidriver <pid> dump                    accessibility tree
 //   uidriver <pid> size <w> <h> <x> <y>    place and size the main window
 //   uidriver <pid> window                  main window's CGWindowID
+//   uidriver <pid> scroll <points>       scroll the main window down
 //   uidriver <pid> click <text> [n]        click the nth element matching text
 import AppKit
 import ApplicationServices
@@ -69,5 +70,15 @@ case "click":
         usleep(80_000)
     }
     print("clicked", label(hits[n]), f)
+case "scroll":
+    guard let w = (attr(app, "AXWindows") as? [AXUIElement])?.first else { exit(1) }
+    let f = frame(w), c = CGPoint(x: f.midX, y: f.midY)
+    CGEvent(mouseEventSource: nil, mouseType: .mouseMoved, mouseCursorPosition: c, mouseButton: .left)?.post(tap: .cghidEventTap)
+    for _ in 0..<(Int(args[3])! / 20) {
+        let e = CGEvent(scrollWheelEvent2Source: nil, units: .pixel, wheelCount: 1, wheel1: -20, wheel2: 0, wheel3: 0)
+        e?.location = c
+        e?.post(tap: .cghidEventTap)
+        usleep(15_000)
+    }
 default: exit(2)
 }
