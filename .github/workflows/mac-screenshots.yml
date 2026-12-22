@@ -12,7 +12,12 @@ permissions:
 
 jobs:
   capture:
-    runs-on: macos-26
+    # Whichever kind of Mac runner is free first; the app runs on both.
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [macos-26, macos-26-intel]
+    runs-on: ${{ matrix.runner }}
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
@@ -27,5 +32,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: mac-screenshots
+          name: mac-screenshots-${{ matrix.runner }}
           path: shots
