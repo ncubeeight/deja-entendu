@@ -33,7 +33,9 @@ jobs:
       - name: Check the Mac build uses the sandboxed entitlements
         run: |
           xcodebuild -showBuildSettings -alltargets -configuration Release -sdk macosx \
-            | grep " CODE_SIGN_ENTITLEMENTS = " | tee entitlements.txt
+            | grep " CODE_SIGN_ENTITLEMENTS = " | sort -u | tee entitlements.txt
+          # One line per target (app, share extension), both Mac-only files.
+          test "$(wc -l < entitlements.txt)" -eq 2
           test "$(grep -c -- '-macOS.entitlements' entitlements.txt)" -eq 2
       - name: Show what was built
         run: |
