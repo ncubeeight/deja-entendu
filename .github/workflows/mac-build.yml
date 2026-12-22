@@ -1,0 +1,42 @@
+name: Mac build check
+
+# Compiles the Mac (Catalyst) app without signing it. Catches build errors
+# only: archiving, signing and upload still happen in Xcode (see SETUP.md).
+on:
+  push:
+    branches: [main, claude/sleepy-johnson-abz9sq]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Show Xcode version and schemes
+        run: |
+          xcodebuild -version
+          xcodebuild -list
+      - name: Build for Mac Catalyst (Release, unsigned)
+        run: |
+          xcodebuild build \
+            -scheme "Déjà Entendu" \
+            -configuration Release \
+            -destination "generic/platform=macOS,variant=Mac Catalyst" \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO
+      - name: Check the Mac build uses the sandboxed entitlements
+        run: |
+          xcodebuild -showBuildSettings -alltargets -configuration Release -sdk macosx \
+            | grep " CODE_SIGN_ENTITLEMENTS = " | tee entitlements.txt
+          test "$(grep -c -- '-macOS.entitlements' entitlements.txt)" -eq 2
+      - name: Show what was built
+        run: |
+          app=$(find build/Build/Products -maxdepth 2 -name "*.app" | head -1)
+          find "$app" -maxdepth 4 | head -40
+          plutil -p "$app/Contents/Info.plist"
