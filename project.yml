@@ -52,7 +52,7 @@ targets:
           - UIInterfaceOrientationPortraitUpsideDown
           - UIInterfaceOrientationLandscapeLeft
           - UIInterfaceOrientationLandscapeRight
-        NSSpeechRecognitionUsageDescription: "Used to transcribe your Mandarin practice recordings on-device."
+        NSSpeechRecognitionUsageDescription: "Used to transcribe your language practice recordings on-device."
         NSMicrophoneUsageDescription: "Used to record audio samples of the language you're studying."
         ITSAppUsesNonExemptEncryption: false
         LSApplicationCategoryType: public.app-category.education
