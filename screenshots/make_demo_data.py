@@ -2,11 +2,12 @@
 
 Usage: make_demo_data.py <home>   (files go in <home>/Documents)
 """
-import json, pathlib, sys, uuid
+import json, pathlib, sys, time, uuid
 
 docs = pathlib.Path(sys.argv[1]) / "Documents"
 docs.mkdir(parents=True, exist_ok=True)
-NOW = 820_000_000  # seconds since 2001, the format the app's JSON uses
+# The app's JSON stores dates as seconds since 2001.
+NOW = int(time.time()) - 978_307_200 - 7_200
 
 
 def uid(name):
@@ -28,6 +29,13 @@ FRENCH = (
     "Je ne comprends pas toujours tous les mots, mais je les note dans mon carnet. "
     "Le soir, je relis la liste et j'essaie de m'en souvenir. "
     "La semaine suivante, elle me pose des questions pour voir ce que j'ai retenu. "
+    "Parfois, je confonds deux mots qui se ressemblent. "
+    "Elle rit, puis elle répète la phrase plus lentement. "
+    "J'écoute bien sa voix et je répète après elle. "
+    "Au marché, je commence à parler avec les marchands. "
+    "Hier, j'ai commandé des pommes sans faire une seule faute. "
+    "Le marchand m'a félicité et il m'a offert une poire. "
+    "Ma grand-mère était très fière de moi. "
     "Si je trouve la bonne réponse, elle me laisse choisir le dessert. "
     "C'est ma façon préférée d'apprendre une langue."
 )
@@ -47,7 +55,7 @@ save("recordings.json", [
 ])
 
 WORDS = [
-    ("緣分", "chineseTraditional", "fate that brings people together", "我們能在這裡認識，真是緣分。", "Meeting here must be fate."),
+    ("加油", "chineseTraditional", "keep going, you can do it", "明天要考試，加油！", "You have an exam tomorrow. You can do it!"),
     ("se souvenir", "french", "to remember", "J'essaie de me souvenir de ce mot.", "I'm trying to remember this word."),
     ("懐かしい", "japanese", "nostalgic, dearly missed", "この歌はとても懐かしいです。", "This song brings back fond memories."),
     ("die Gemütlichkeit", "german", "coziness, warm atmosphere", "Ich mag die Gemütlichkeit in diesem Café.", "I like the cozy feeling in this café."),

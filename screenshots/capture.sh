@@ -7,7 +7,8 @@ home=$(mktemp -d); python3 "$here/make_demo_data.py" "$home"
 ui="$out/uidriver"; swiftc -O "$here/uidriver.swift" -o "$ui" || exit 1
 clang -fobjc-arc "$here/retina.m" -framework Foundation -framework CoreGraphics \
   -Wl,-undefined,dynamic_lookup -o "$out/retina" || exit 1
-"$out/retina" > "$out/display.txt" 2>&1 & retina=$!; sleep 8
+"$out/retina" > "$out/display.txt" 2>&1 & retina=$!
+for _ in $(seq 60); do [ -s "$out/display.txt" ] && break; sleep 1; done
 echo "display (x y retina): $(cat "$out/display.txt")"
 read -r dx dy _ < "$out/display.txt" || { dx=0; dy=0; }
 titles=$(cat "$home/Documents/titles.json")
@@ -16,15 +17,18 @@ defaults write com.ncubeeight.dejaentendu sampleCustomTitlesJSON -string "$title
 "$app/Contents/MacOS/Déjà Entendu" \
   -hasCompletedFirstHomeLaunch YES -preferredColorSchemeRawValue light > "$out/app.log" 2>&1 &
 pid=$!; sleep 10
-"$ui" $pid size 1200 750 $((dx + 100)) $((dy + 60))
+place() { "$ui" $pid size "$1" "$2" $((dx + 300)) $((dy + 150)); sleep 1; }
+place 1040 650
 shot() { sleep 2; screencapture -x -o -l "$("$ui" $pid window)" "$out/$1.png"; "$ui" $pid dump > "$out/$1.txt"; }
-shot home
-"$ui" $pid click Samples; shot samples
-"$ui" $pid click "Saturday at the market" || "$ui" $pid click "Le samedi matin"; shot transcript
-"$ui" $pid click connaît; shot word
-screencapture -x -D 2 "$out/desktop.png"
-kill -0 $pid && "$ui" $pid click Vocabulary; sleep 1; "$ui" $pid click Vocabulary; shot vocabulary
-"$ui" $pid click 緣分; shot flashcard
-"$ui" $pid click Settings; shot settings
+tab() { "$ui" $pid click "$1"; sleep 1; "$ui" $pid click "$1"; }  # the first click may only focus the app
+tab Home; shot home
+tab Samples; shot samples
+"$ui" $pid click "Saturday at the market"; shot transcript
+"$ui" $pid click demande; shot word
+"$ui" $pid click Vocabulary; sleep 1; tab Vocabulary; shot vocabulary
+place 800 500
+"$ui" $pid click 加油; shot flashcard
+place 1040 650
+tab Settings; shot settings
 sips -g pixelWidth -g pixelHeight "$out"/*.png
 kill $pid $retina
