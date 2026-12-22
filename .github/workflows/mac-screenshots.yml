@@ -1,0 +1,31 @@
+name: Mac screenshots
+
+# Runs the real Mac app with demo content and captures its screens.
+on:
+  push:
+    branches: [claude/sleepy-johnson-abz9sq]
+    paths: [screenshots/**, .github/workflows/mac-screenshots.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  capture:
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: |
+          xcodebuild build -quiet -scheme "Déjà Entendu" -configuration Release \
+            -destination "generic/platform=macOS,variant=Mac Catalyst" \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO
+      - name: Capture
+        timeout-minutes: 5
+        run: bash screenshots/capture.sh "$(find "$PWD/build/Build/Products" -maxdepth 2 -name '*.app' | head -1)" "$PWD/shots"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mac-screenshots
+          path: shots
