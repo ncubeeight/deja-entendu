@@ -103,6 +103,7 @@
 		50B0488F7B527305771B0821 /* LiveRecordingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveRecordingView.swift; sourceTree = "<group>"; };
 		545CED820912E84C60D93AEA /* PinyinConverter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PinyinConverter.swift; sourceTree = "<group>"; };
 		5B5932862BBCA2002043D148 /* DejaEntendu.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = DejaEntendu.entitlements; sourceTree = "<group>"; };
+		5B5932862BBCA2002043D149 /* DejaEntendu-macOS.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "DejaEntendu-macOS.entitlements"; sourceTree = "<group>"; };
 		5D7C91F03475E5BE03BD8EC2 /* AddToDejaEntendu.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = AddToDejaEntendu.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		6440D69292ACCD843EC41B7F /* ImportedRecordingStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportedRecordingStore.swift; sourceTree = "<group>"; };
 		654D8ADF7B7D91BD35289A09 /* ImportedImageSample.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportedImageSample.swift; sourceTree = "<group>"; };
@@ -133,6 +134,7 @@
 		B1C2D3E4F5061728394A5B6C /* SpeechPaceMenu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechPaceMenu.swift; sourceTree = "<group>"; };
 		FC466718D28751CD7AEC931A /* TextSpeaker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextSpeaker.swift; sourceTree = "<group>"; };
 		ECDB69FA06163AB2AFC77BFE /* AddToDejaEntendu.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = AddToDejaEntendu.entitlements; sourceTree = "<group>"; };
+		ECDB69FA06163AB2AFC77BFF /* AddToDejaEntendu-macOS.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "AddToDejaEntendu-macOS.entitlements"; sourceTree = "<group>"; };
 		ED8B6E871C12B6F530C01D7B /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
 		F2D90040DF0148DEA2482634 /* TranscriptionRunnerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TranscriptionRunnerView.swift; sourceTree = "<group>"; };
 		F48871D10B516169D69F88B6 /* AppSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettings.swift; sourceTree = "<group>"; };
@@ -201,6 +203,7 @@
 				B50FE10824FC85FD864D8317 /* Assets.xcassets */,
 				9912378565F63C92DFED79EA /* CustomGlossaryView.swift */,
 				5B5932862BBCA2002043D148 /* DejaEntendu.entitlements */,
+				5B5932862BBCA2002043D149 /* DejaEntendu-macOS.entitlements */,
 				3B99D0191D8A4292C6A7D00F /* DejaEntenduApp.swift */,
 				EA365B9E638FDEB02117E973 /* DictionaryLanguagePacksSection.swift */,
 				B1C2D3E4F5061728394A5B6C /* SpeechPaceMenu.swift */,
@@ -235,6 +238,7 @@
 			isa = PBXGroup;
 			children = (
 				ECDB69FA06163AB2AFC77BFE /* AddToDejaEntendu.entitlements */,
+				ECDB69FA06163AB2AFC77BFF /* AddToDejaEntendu-macOS.entitlements */,
 				F9C994147F6F2B7FED6FAFB6 /* Info.plist */,
 				01BDDE5661401078A20C46D7 /* ShareViewController.swift */,
 			);
@@ -525,6 +529,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = ShareExtension/AddToDejaEntendu.entitlements;
+				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = "ShareExtension/AddToDejaEntendu-macOS.entitlements";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 50;
 				DERIVE_MACCATALYST_PRODUCT_BUNDLE_IDENTIFIER = NO;
@@ -550,6 +555,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = App/DejaEntendu.entitlements;
+				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = "App/DejaEntendu-macOS.entitlements";
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 50;
@@ -573,6 +579,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = ShareExtension/AddToDejaEntendu.entitlements;
+				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = "ShareExtension/AddToDejaEntendu-macOS.entitlements";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 50;
 				DERIVE_MACCATALYST_PRODUCT_BUNDLE_IDENTIFIER = NO;
@@ -598,6 +605,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = App/DejaEntendu.entitlements;
+				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = "App/DejaEntendu-macOS.entitlements";
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 50;

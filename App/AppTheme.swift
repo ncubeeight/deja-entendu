@@ -73,3 +73,17 @@ private extension Color {
         })
     }
 }
+
+extension View {
+    /// Right-click menu for actions that are otherwise swipe-only: a Mac
+    /// with a mouse has no swipe gesture, so those rows would have no way
+    /// to be deleted. Does nothing on iPhone and iPad.
+    @ViewBuilder
+    func macContextMenu<MenuItems: View>(@ViewBuilder _ menuItems: () -> MenuItems) -> some View {
+        #if targetEnvironment(macCatalyst)
+        contextMenu(menuItems: menuItems)
+        #else
+        self
+        #endif
+    }
+}

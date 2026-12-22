@@ -152,7 +152,7 @@ struct DictionaryLanguagePacksSection: View {
     /// charges rather than the plain confirmation.
     private func confirmDownload(for language: SupportedLanguage) {
         Task {
-            if await Self.isOnWiFi() {
+            if await Self.isOnWiFiOrEthernet() {
                 languageAwaitingConfirmation = language
             } else {
                 languageAwaitingCellularConfirmation = language
@@ -181,8 +181,9 @@ struct DictionaryLanguagePacksSection: View {
 
     /// One-shot check of the active network path — true only when the
     /// currently satisfied connection is actually using the Wi-Fi
-    /// interface (not cellular, not a Personal Hotspot over cellular).
-    private static func isOnWiFi() async -> Bool {
+    /// interface (not cellular, not a Personal Hotspot over cellular) or
+    /// wired Ethernet, which is how many desktop Macs connect.
+    private static func isOnWiFiOrEthernet() async -> Bool {
         await withCheckedContinuation { continuation in
             let monitor = NWPathMonitor()
             let hasResumed = OSAllocatedUnfairLock(initialState: false)
@@ -194,7 +195,8 @@ struct DictionaryLanguagePacksSection: View {
                 }
                 guard shouldResume else { return }
                 monitor.cancel()
-                continuation.resume(returning: path.status == .satisfied && path.usesInterfaceType(.wifi))
+                continuation.resume(returning: path.status == .satisfied
+                    && (path.usesInterfaceType(.wifi) || path.usesInterfaceType(.wiredEthernet)))
             }
             monitor.start(queue: DispatchQueue.global(qos: .utility))
         }

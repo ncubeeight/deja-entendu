@@ -7,7 +7,7 @@ enum AudioIngestionError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .couldNotAccessSecurityScopedResource:
-            return "iOS didn't grant access to that file. Try picking it again."
+            return "The system didn't grant access to that file. Try picking it again."
         case .couldNotCopyFile(let underlying):
             return "Couldn't copy the recording into the app: \(underlying.localizedDescription)"
         }

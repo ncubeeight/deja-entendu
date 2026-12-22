@@ -135,7 +135,7 @@ struct ConnectLocalDictionaryView: View {
                     Label(fileName ?? "Select Dictionary File", systemImage: "doc.badge.plus")
                 }
             } footer: {
-                Text("A PDF or plain-text dictionary from Files, iCloud Drive, or On My iPhone/iPad — either a simple two-column word list, or a compiled dictionary with one entry per line.")
+                Text("A PDF or plain-text dictionary from Files, iCloud Drive, or on your device — either a simple two-column word list, or a compiled dictionary with one entry per line.")
             }
 
             if isParsing {
@@ -190,7 +190,9 @@ struct ConnectLocalDictionaryView: View {
             // bracket access, and create the bookmark while access is
             // still active, same as TextImportView does for picked files.
             let didStartAccessing = url.startAccessingSecurityScopedResource()
-            let bookmarkData = try? url.bookmarkData()
+            // Nothing reads the bookmark yet, so failing to make one (the Mac
+            // sandbox can refuse) mustn't stop the dictionary connecting.
+            let bookmarkData = (try? url.bookmarkData()) ?? Data()
             let isPDF = url.pathExtension.lowercased() == "pdf"
             let extractedText: String? = isPDF
                 ? PDFDocument(url: url)?.string

@@ -85,7 +85,13 @@ struct LiveRecordingView: View {
     }
 
     private var statusText: String {
-        if permissionDenied { return "Microphone access is required to record. Enable it in Settings." }
+        if permissionDenied {
+            #if targetEnvironment(macCatalyst)
+            return "Microphone access is required to record. Enable it in System Settings > Privacy & Security > Microphone."
+            #else
+            return "Microphone access is required to record. Enable it in Settings."
+            #endif
+        }
         if isRecording { return "Recording… (stops automatically at \(timeString(maxDuration)))" }
         if hitTimeLimit { return "Reached the \(timeString(maxDuration)) limit — recording stopped. Tap Use Recording to save, or record again to redo it." }
         if recordedURL != nil { return "Tap Use Recording to save, or record again to redo it." }

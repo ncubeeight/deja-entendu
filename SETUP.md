@@ -43,6 +43,42 @@ Then in Xcode:
 4. In Organizer: select the archive → **Distribute App** → **App Store
    Connect** → **Upload** → Automatically manage signing → Upload.
 
+## Releasing the Mac version
+
+The Mac app is the same target built with Mac Catalyst (macOS 26+). It signs
+with its own `*-macOS.entitlements` files, because the Mac App Store requires
+App Sandbox. If you add a feature that needs new access on the Mac (camera,
+saving files the user picks, ...), add the matching sandbox key there.
+
+1. In App Store Connect, open the app → **Add Platform** → **macOS** (once).
+2. Raise `CURRENT_PROJECT_VERSION` for **both** targets if this version and
+   build number has already been uploaded for macOS.
+3. Set the run destination to **Any Mac (Mac Catalyst, arm64, x86_64)** →
+   **Product → Archive**, or:
+
+   ```
+   xcodebuild archive -project "Déjà Entendu.xcodeproj" -scheme "Déjà Entendu" \
+     -destination "generic/platform=macOS,variant=Mac Catalyst" \
+     -archivePath build/DejaEntendu-macOS.xcarchive -allowProvisioningUpdates
+   ```
+
+4. Check the signature of the app **and** the extension inside it. Both must
+   list `com.apple.security.app-sandbox`:
+
+   ```
+   find build/DejaEntendu-macOS.xcarchive/Products \( -name "*.app" -o -name "*.appex" \) \
+     -print -exec codesign -d --entitlements - {} \;
+   ```
+
+5. In Organizer: **Distribute App** → **App Store Connect** → **Upload**.
+
+Test the archived app on a Mac before submitting, since the sandbox only
+shows its effects at run time: record live (microphone prompt), import a
+recording and a PDF, connect a dictionary file, scan a photo, download a
+language pack, transcribe a language for the first time, and share text, a
+PDF and an image in from another app. Builds from before App Sandbox was
+turned on kept their data in `~/Documents`; sandboxed builds start empty.
+
 ## One more thing worth doing first
 
 Your git repo here has an empty "Initial Commit" — none of the actual
