@@ -12,12 +12,8 @@ permissions:
 
 jobs:
   capture:
-    # Whichever kind of Mac runner is free first; the app runs on both.
-    strategy:
-      fail-fast: false
-      matrix:
-        runner: [macos-26, macos-26-intel]
-    runs-on: ${{ matrix.runner }}
+    # Intel runners are far easier to get than Apple silicon ones.
+    runs-on: macos-26-intel
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
@@ -32,5 +28,10 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: mac-screenshots-${{ matrix.runner }}
+          name: mac-screenshots
           path: shots
+      - name: Print captures as base64
+        if: always()
+        run: |
+          rm -f shots/uidriver shots/retina
+          tar czf - shots | base64 -b 4000 | sed 's/^/SHOT:/'

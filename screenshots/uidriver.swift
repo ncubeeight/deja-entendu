@@ -1,7 +1,7 @@
 // Drives the running app through the accessibility API for screenshots.
 //   uidriver info                          displays, modes and permissions
 //   uidriver <pid> dump                    accessibility tree
-//   uidriver <pid> size <w> <h>            place and size the main window
+//   uidriver <pid> size <w> <h> <x> <y>    place and size the main window
 //   uidriver <pid> window                  main window's CGWindowID
 //   uidriver <pid> click <text> [n]        click the nth element matching text
 import AppKit
@@ -44,7 +44,7 @@ case "dump":
     }
 case "size":
     guard let w = (attr(app, "AXWindows") as? [AXUIElement])?.first else { print("no window"); exit(1) }
-    var s = CGSize(width: Double(args[3])!, height: Double(args[4])!), p = CGPoint(x: 0, y: 30)
+    var s = CGSize(width: Double(args[3])!, height: Double(args[4])!), p = CGPoint(x: Double(args[5])!, y: Double(args[6])!)
     AXUIElementSetAttributeValue(w, "AXPosition" as CFString, AXValueCreate(.cgPoint, &p)!)
     AXUIElementSetAttributeValue(w, "AXSize" as CFString, AXValueCreate(.cgSize, &s)!)
     usleep(500_000)
