@@ -1,0 +1,43 @@
+name: Mac screenshots
+
+# Runs the real Mac app with demo content and captures its screens.
+on:
+  push:
+    branches: [claude/sleepy-johnson-abz9sq]
+    paths: [screenshots/**, .github/workflows/mac-screenshots.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  capture:
+    # Intel runners are far easier to get than Apple silicon ones.
+    runs-on: macos-26-intel
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: |
+          xcodebuild build -quiet -scheme "Déjà Entendu" -configuration Release \
+            -destination "generic/platform=macOS,variant=Mac Catalyst" \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO
+      - name: Capture
+        timeout-minutes: 5
+        run: bash screenshots/capture.sh "$(find "$PWD/build/Build/Products" -maxdepth 2 -name '*.app' | head -1)" "$PWD/shots"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mac-screenshots
+          path: shots
+      # For reading the images where artifact downloads are blocked. Logs can
+      # lose lines, so each one is numbered and the whole set is sent twice.
+      - name: Print captures as base64
+        if: always()
+        run: |
+          cd shots
+          COPYFILE_DISABLE=1 tar cf ../shots.tar *.png
+          echo "SHA:$(shasum -a 256 ../shots.tar | cut -d' ' -f1)"
+          base64 -b 2000 -i ../shots.tar | awk '{print "SHOT:" NR ":" $0}' > ../lines.txt
+          echo "COUNT:$(wc -l < ../lines.txt | tr -d ' ')"
+          cat ../lines.txt; sleep 2; cat ../lines.txt

@@ -120,6 +120,9 @@ struct VocabularyFlashcardView: View {
                     detailsBlock(details)
                 }
             }
+            // Without this the card is only as wide as its text, and the
+            // ScrollView centers it — a narrow column on a Mac or iPad.
+            .frame(maxWidth: .infinity, alignment: .leading)
             .padding()
         }
         .navigationTitle("Flashcard")
