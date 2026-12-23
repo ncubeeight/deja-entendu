@@ -69,6 +69,10 @@ save("vocabulary.json", [
          translation=tr, exampleSentence=ex, exampleTranslation=ext)
     for i, (w, lang, tr, ex, ext) in enumerate(WORDS)
 ])
+save("glossary.json", [
+    dict(id=uid("jiayou"), term="加油", definition="Literally \"add oil\". My teacher says it before every test.",
+         language="chineseTraditional", addedAt=NOW, source="manual"),
+])
 (docs / "titles.json").write_text(json.dumps({
     uid("fr"): "Saturday at the market", uid("ja"): "Trip to Kyoto", uid("de"): "Weekend plans",
     uid("zh"): "Night market", uid("menu"): "Café menu", uid("rec"): "Mandarin lesson 4",
