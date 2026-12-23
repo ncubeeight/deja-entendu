@@ -27,6 +27,9 @@ shot() { sleep 2; screencapture -x -o -l "$("$ui" $pid window)" "$out/$1.png"; "
 "$ui" $pid click demande; shot word
 "$ui" $pid click Vocabulary; sleep 1; "$ui" $pid click Vocabulary; shot vocabulary
 "$ui" $pid click 加油; shot flashcard
+# A card with no definition box, to check the layout doesn't depend on it.
+"$ui" $pid click Back || "$ui" $pid click Vocabulary; sleep 1
+"$ui" $pid click 夜市; shot flashcard-plain
 "$ui" $pid click Settings; sleep 1; "$ui" $pid scroll 640; shot settings
 sips -g pixelWidth -g pixelHeight "$out"/*.png
 kill $pid $retina
