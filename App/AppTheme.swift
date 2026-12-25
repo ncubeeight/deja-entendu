@@ -86,4 +86,57 @@ extension View {
         self
         #endif
     }
+
+    /// Applies the Mac text size chosen in Settings to this window. Does
+    /// nothing on iPhone and iPad, which follow the system's Dynamic Type.
+    @ViewBuilder
+    func macTextSize() -> some View {
+        #if targetEnvironment(macCatalyst)
+        modifier(MacTextSizeModifier())
+        #else
+        self
+        #endif
+    }
 }
+
+#if targetEnvironment(macCatalyst)
+private struct MacTextSizeModifier: ViewModifier {
+    @AppStorage(AppSettings.macTextSizeKey) private var textSize: MacTextSize = .standard
+
+    func body(content: Content) -> some View {
+        content.background(SceneTextSize(category: textSize.contentSizeCategory))
+    }
+}
+
+/// Overrides the content size on the whole window scene rather than through
+/// SwiftUI's `dynamicTypeSize`, so sheets, popovers and navigation titles
+/// follow it as well as the main content.
+private struct SceneTextSize: UIViewRepresentable {
+    let category: UIContentSizeCategory
+
+    func makeUIView(context: Context) -> AnchorView {
+        let view = AnchorView()
+        view.isUserInteractionEnabled = false
+        return view
+    }
+
+    func updateUIView(_ view: AnchorView, context: Context) {
+        view.category = category
+    }
+
+    final class AnchorView: UIView {
+        var category: UIContentSizeCategory = .unspecified {
+            didSet { if category != oldValue { apply() } }
+        }
+
+        override func didMoveToWindow() {
+            super.didMoveToWindow()
+            apply()
+        }
+
+        private func apply() {
+            window?.windowScene?.traitOverrides.preferredContentSizeCategory = category
+        }
+    }
+}
+#endif

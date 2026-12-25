@@ -274,6 +274,16 @@ struct HomeSummaryView: View {
         }
     }
 
+    /// Wider on the Mac, where text is larger by default (see MacTextSize)
+    /// and there's room to spare.
+    private static var wordCardMinWidth: CGFloat {
+        #if targetEnvironment(macCatalyst)
+        150
+        #else
+        110
+        #endif
+    }
+
     @ViewBuilder
     private var wordsToReviewSection: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -283,7 +293,7 @@ struct HomeSummaryView: View {
                 .foregroundStyle(AppTheme.homeInk)
 
             if vocabulary.isEmpty {
-                LazyVGrid(columns: [GridItem(.adaptive(minimum: 110), spacing: 10)], spacing: 10) {
+                LazyVGrid(columns: [GridItem(.adaptive(minimum: Self.wordCardMinWidth), spacing: 10)], spacing: 10) {
                     ForEach(Self.placeholderWords, id: \.word) { item in
                         placeholderCard(item)
                     }
@@ -293,7 +303,7 @@ struct HomeSummaryView: View {
                     .font(.caption)
                     .foregroundStyle(AppTheme.homeInkSoft)
             } else {
-                LazyVGrid(columns: [GridItem(.adaptive(minimum: 110), spacing: 10)], spacing: 10) {
+                LazyVGrid(columns: [GridItem(.adaptive(minimum: Self.wordCardMinWidth), spacing: 10)], spacing: 10) {
                     ForEach(vocabulary.prefix(9)) { entry in
                         NavigationLink(value: entry) {
                             VStack(spacing: 4) {

@@ -4,6 +4,9 @@ import FoundationModels
 struct SettingsView: View {
     @AppStorage(AppSettings.colorSchemeKey) private var colorSchemeRaw: String = AppColorScheme.system.rawValue
     @AppStorage(AppSettings.speechPaceKey) private var speechPaceRaw: String = SpeechPace.normal.rawValue
+    #if targetEnvironment(macCatalyst)
+    @AppStorage(AppSettings.macTextSizeKey) private var macTextSize: MacTextSize = .standard
+    #endif
     @State private var languageSearchText = ""
     @State private var previewSpeaker = TextSpeaker()
     @State private var isConnectDictionaryPresented = false
@@ -17,6 +20,14 @@ struct SettingsView: View {
                         Text(scheme.displayName).tag(scheme.rawValue)
                     }
                 }
+
+                #if targetEnvironment(macCatalyst)
+                Picker("Text Size", selection: $macTextSize) {
+                    ForEach(MacTextSize.allCases, id: \.self) { size in
+                        Text(size.displayName).tag(size)
+                    }
+                }
+                #endif
             } header: {
                 Text("Appearance")
             }
