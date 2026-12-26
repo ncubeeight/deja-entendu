@@ -30,9 +30,11 @@ struct TextImportView: View {
                         isFileImporterPresented = true
                     } label: {
                         Label("Select PDF or Text File", systemImage: "doc.badge.plus")
+                            .macRowLabel()
                     }
                 } footer: {
                     Text("Text is extracted and filled in below, so you can review or edit it before saving.")
+                        .macScaledFont(.footnote)
                 }
 
                 Section {
@@ -42,8 +44,10 @@ struct TextImportView: View {
                         .textInputAutocapitalization(.never)
                 } header: {
                     Text("Text")
+                        .macScaledFont(.headline)
                 } footer: {
                     Text("Paste or type a passage in the language you're studying.")
+                        .macScaledFont(.footnote)
                 }
 
                 Section {

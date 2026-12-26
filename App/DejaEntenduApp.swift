@@ -7,6 +7,7 @@ struct DejaEntenduApp: App {
     var body: some Scene {
         WindowGroup {
             HomeView()
+                .macTextSize()
                 .preferredColorScheme(AppColorScheme(rawValue: colorSchemeRaw)?.colorScheme)
                 .task {
                     // Pick up any languages Apple has added support for

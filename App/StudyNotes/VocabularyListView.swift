@@ -80,9 +80,9 @@ struct VocabularyListView: View {
             ForEach(entries) { entry in
                 NavigationLink(value: entry) {
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(entry.text).font(.body)
+                        Text(entry.text).scaledFont(.body)
                         Text(entry.addedAt.formatted(date: .abbreviated, time: .shortened))
-                            .font(.caption)
+                            .scaledFont(.caption)
                             .foregroundStyle(.secondary)
                     }
                 }
@@ -170,6 +170,7 @@ struct VocabularyListView: View {
                     .pickerStyle(.inline)
                 } header: {
                     Text(pendingSharedTexts.count == 1 ? "What language is this word in?" : "What language are these words in?")
+                        .macScaledFont(.headline)
                 }
             }
             .navigationTitle("Choose Language")

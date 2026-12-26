@@ -10,6 +10,7 @@ enum AppSettings {
     static let hasCompletedFirstHomeLaunchKey = "hasCompletedFirstHomeLaunch"
     static let defaultImportLanguageKey = "defaultImportLanguageRawValue"
     static let speechPaceKey = "speechPaceRawValue"
+    static let macTextSizeKey = "macTextSizeRawValue"
 
     /// Shown before the user has ever visited Settings. All 46 languages
     /// enabled by default read as overwhelming in the import picker — a
@@ -71,6 +72,39 @@ enum AppColorScheme: String, CaseIterable {
         }
     }
 }
+
+#if targetEnvironment(macCatalyst)
+/// Text size for the Mac app. Mac Catalyst has no Dynamic Type and draws
+/// iPad-sized content at 77%, so the standard text styles come out small
+/// (17 pt body text shows at about 13). `smallest` is that unadjusted size.
+enum MacTextSize: String, CaseIterable {
+    case smallest
+    case small
+    case standard
+    case large
+    case largest
+
+    var scale: CGFloat {
+        switch self {
+        case .smallest: return 1
+        case .small: return 1.12
+        case .standard: return 1.25
+        case .large: return 1.4
+        case .largest: return 1.65
+        }
+    }
+
+    var displayName: String {
+        switch self {
+        case .smallest: return "Smallest"
+        case .small: return "Small"
+        case .standard: return "Default"
+        case .large: return "Large"
+        case .largest: return "Largest"
+        }
+    }
+}
+#endif
 
 /// How fast TextSpeaker reads text aloud — one global choice, applied to
 /// every speak button (Samples transcript, word popover, flashcard) at the

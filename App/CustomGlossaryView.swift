@@ -61,17 +61,17 @@ struct CustomGlossaryView: View {
                         } label: {
                             VStack(alignment: .leading, spacing: 2) {
                                 HStack {
-                                    Text(dictionary.language.displayName).font(.body.weight(.semibold))
+                                    Text(dictionary.language.displayName).scaledFont(.body.weight(.semibold))
                                     if !enabledLanguages.contains(dictionary.language) {
                                         Text("Off")
-                                            .font(.caption2.weight(.semibold))
+                                            .scaledFont(.caption2.weight(.semibold))
                                             .padding(.horizontal, 6)
                                             .padding(.vertical, 2)
                                             .background(.quaternary, in: Capsule())
                                     }
                                 }
                                 Text("\(dictionary.fileName) · \(termCounts[dictionary.id] ?? dictionary.termCount) terms")
-                                    .font(.caption)
+                                    .scaledFont(.caption)
                                     .foregroundStyle(.secondary)
                                     .lineLimit(1)
                             }
@@ -93,8 +93,10 @@ struct CustomGlossaryView: View {
                     }
                 } header: {
                     Text("Connected Dictionaries")
+                        .macScaledFont(.headline)
                 } footer: {
                     Text("Tap a dictionary to browse and search its terms. Turn a dictionary's language off and on in Settings under \"Languages shown on import\".")
+                        .macScaledFont(.footnote)
                 }
             }
 
@@ -104,9 +106,9 @@ struct CustomGlossaryView: View {
                         GlossaryTermsView(scope: .manual)
                     } label: {
                         VStack(alignment: .leading, spacing: 2) {
-                            Text("My Terms").font(.body.weight(.semibold))
+                            Text("My Terms").scaledFont(.body.weight(.semibold))
                             Text("\(manualCount) term\(manualCount == 1 ? "" : "s") you added")
-                                .font(.caption)
+                                .scaledFont(.caption)
                                 .foregroundStyle(.secondary)
                         }
                     }
@@ -221,16 +223,16 @@ struct GlossaryTermsView: View {
             ForEach(visibleEntries) { entry in
                 VStack(alignment: .leading, spacing: 3) {
                     HStack {
-                        Text(entry.term).font(.body.weight(.semibold))
+                        Text(entry.term).scaledFont(.body.weight(.semibold))
                         Spacer()
                         if isInVocabulary(entry.term, entry.language, in: vocabularyKeys) {
                             Label("In Vocabulary", systemImage: "checkmark")
-                                .font(.caption)
+                                .scaledFont(.caption)
                                 .foregroundStyle(.secondary)
                         }
                     }
                     Text(entry.definition)
-                        .font(.subheadline)
+                        .scaledFont(.subheadline)
                         .foregroundStyle(.secondary)
                         .lineLimit(4)
                 }
@@ -289,7 +291,7 @@ struct GlossaryTermsView: View {
                     editMode = .inactive
                 } label: {
                     Text("Add \(selection.count) to Vocabulary")
-                        .font(.headline)
+                        .scaledFont(.headline)
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 6)
                 }
@@ -404,8 +406,10 @@ private struct AddGlossaryEntryView: View {
                         .frame(minHeight: 100)
                 } header: {
                     Text("Your Definition")
+                        .macScaledFont(.headline)
                 } footer: {
                     Text("Shown on this term's flashcard as-is — nothing is generated or altered.")
+                        .macScaledFont(.footnote)
                 }
             }
             .onAppear {

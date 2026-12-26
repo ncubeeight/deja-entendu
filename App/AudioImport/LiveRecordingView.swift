@@ -49,14 +49,14 @@ struct LiveRecordingView: View {
                 .disabled(permissionDenied)
 
                 Text(statusText)
-                    .font(.subheadline)
+                    .scaledFont(.subheadline)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
                     .padding(.horizontal, 32)
 
                 if let errorMessage {
                     Text(errorMessage)
-                        .font(.caption)
+                        .scaledFont(.caption)
                         .foregroundStyle(.red)
                 }
 

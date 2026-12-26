@@ -86,4 +86,86 @@ extension View {
         self
         #endif
     }
+
+    /// Applies the Mac text size chosen in Settings to everything inside,
+    /// including sheets and popovers. Does nothing on iPhone and iPad, which
+    /// follow the system's Dynamic Type.
+    @ViewBuilder
+    func macTextSize() -> some View {
+        #if targetEnvironment(macCatalyst)
+        modifier(MacTextSizeModifier())
+        #else
+        self
+        #endif
+    }
+
+    /// Use instead of `font(_:)` so the text follows the Mac text size.
+    /// The same as `font(_:)` on iPhone and iPad.
+    func scaledFont(_ font: Font) -> some View {
+        modifier(ScaledFontModifier(font: font))
+    }
+
+    /// Scales text whose font a Form or List picks itself (section headers
+    /// and footers) on the Mac. Leaves it alone on iPhone and iPad.
+    @ViewBuilder
+    func macScaledFont(_ font: Font) -> some View {
+        #if targetEnvironment(macCatalyst)
+        scaledFont(font)
+        #else
+        self
+        #endif
+    }
+
+    /// For a Label that is a whole Form row. The built-in style gives the
+    /// icon a fixed-width column on the Mac, which large text overruns.
+    /// Does nothing on iPhone and iPad.
+    @ViewBuilder
+    func macRowLabel() -> some View {
+        #if targetEnvironment(macCatalyst)
+        labelStyle(MacRowLabelStyle())
+        #else
+        self
+        #endif
+    }
 }
+
+extension EnvironmentValues {
+    /// How much larger than standard to draw text. Always 1 on iPhone and iPad.
+    @Entry var textScale: CGFloat = 1
+}
+
+private struct ScaledFontModifier: ViewModifier {
+    @Environment(\.textScale) private var textScale
+    let font: Font
+
+    func body(content: Content) -> some View {
+        content.font(textScale == 1 ? font : font.scaled(by: textScale))
+    }
+}
+
+#if targetEnvironment(macCatalyst)
+private struct MacRowLabelStyle: LabelStyle {
+    @Environment(\.textScale) private var textScale
+
+    func makeBody(configuration: Configuration) -> some View {
+        HStack(spacing: 10) {
+            configuration.icon.frame(minWidth: 26 * textScale)
+            configuration.title
+        }
+    }
+}
+
+/// Mac Catalyst ignores Dynamic Type entirely (`dynamicTypeSize`, content size
+/// trait overrides and `ScaledMetric` all have no effect), so the size is
+/// applied by scaling each font: here for text with no font of its own, and
+/// through `scaledFont(_:)` for the rest.
+private struct MacTextSizeModifier: ViewModifier {
+    @AppStorage(AppSettings.macTextSizeKey) private var textSize: MacTextSize = .standard
+
+    func body(content: Content) -> some View {
+        content
+            .environment(\.textScale, textSize.scale)
+            .environment(\.font, .body.scaled(by: textSize.scale))
+    }
+}
+#endif

@@ -41,6 +41,7 @@ struct ImageImportView: View {
                             ingestedSample == nil ? "Choose Photo" : "Choose a Different Photo",
                             systemImage: "photo.badge.plus"
                         )
+                            .macRowLabel()
                     }
                 }
 
@@ -54,8 +55,10 @@ struct ImageImportView: View {
                             .frame(minHeight: 160)
                     } header: {
                         Text("Recognized text")
+                            .macScaledFont(.headline)
                     } footer: {
                         Text("Correct anything the scan got wrong before saving.")
+                            .macScaledFont(.footnote)
                     }
                 }
             }

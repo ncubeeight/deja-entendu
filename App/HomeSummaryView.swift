@@ -10,6 +10,7 @@ import SwiftUI
 struct HomeSummaryView: View {
     @Binding var selectedTab: Int
 
+    @Environment(\.textScale) private var textScale
     @State private var vocabulary: [VocabularyEntry] = VocabularyStore.load()
     @State private var samples: [AnySample] = HomeSummaryView.loadSamples()
     @State private var isAddActionSheetPresented = false
@@ -102,7 +103,7 @@ struct HomeSummaryView: View {
                             HStack(spacing: 6) {
                                 Image(systemName: "book.pages")
                                 Text("Example interaction")
-                                    .font(.subheadline.weight(.semibold))
+                                    .scaledFont(.subheadline.weight(.semibold))
                             }
                         } else {
                             Image(systemName: "book.pages")
@@ -172,10 +173,10 @@ struct HomeSummaryView: View {
     private var fullTitleBanner: some View {
         VStack(spacing: 10) {
             Text("Déjà Entendu")
-                .font(.system(size: 34, weight: .bold, design: .rounded))
+                .scaledFont(.system(size: 34, weight: .bold, design: .rounded))
                 .foregroundStyle(.white)
             Text("You heard it before.\nLet's try to remember it.")
-                .font(.subheadline)
+                .scaledFont(.subheadline)
                 .foregroundStyle(.white.opacity(0.85))
                 .multilineTextAlignment(.center)
         }
@@ -191,7 +192,7 @@ struct HomeSummaryView: View {
     @ViewBuilder
     private var compactTitleBanner: some View {
         Text("Déjà Entendu")
-            .font(.system(size: 20, weight: .bold, design: .rounded))
+            .scaledFont(.system(size: 20, weight: .bold, design: .rounded))
             .foregroundStyle(.white)
             .frame(maxWidth: .infinity)
             .padding(.vertical, 14)
@@ -211,13 +212,13 @@ struct HomeSummaryView: View {
     private var continueListeningSection: some View {
         VStack(alignment: .leading, spacing: 12) {
             Text("Continue studying")
-                .font(.headline)
+                .scaledFont(.headline)
                 .fontDesign(.rounded)
                 .foregroundStyle(AppTheme.homeInk)
 
             if samples.isEmpty {
                 Text("Recordings, text, and photos you import will show up here once they're saved between launches.")
-                    .font(.subheadline)
+                    .scaledFont(.subheadline)
                     .foregroundStyle(AppTheme.homeInkSoft)
                     .padding(16)
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -241,16 +242,16 @@ struct HomeSummaryView: View {
                                     }
                                     VStack(alignment: .leading, spacing: 2) {
                                         Text(sample.title)
-                                            .font(.subheadline.weight(.semibold))
+                                            .scaledFont(.subheadline.weight(.semibold))
                                             .foregroundStyle(AppTheme.homeInk)
                                             .lineLimit(1)
                                         Text(sample.subtitle)
-                                            .font(.caption)
+                                            .scaledFont(.caption)
                                             .foregroundStyle(AppTheme.homeInkSoft)
                                     }
                                     Spacer()
                                     Image(systemName: "chevron.right")
-                                        .font(.caption)
+                                        .scaledFont(.caption)
                                         .foregroundStyle(AppTheme.homeInkSoft)
                                 }
                                 .padding(16)
@@ -278,32 +279,32 @@ struct HomeSummaryView: View {
     private var wordsToReviewSection: some View {
         VStack(alignment: .leading, spacing: 12) {
             Text("Words to review")
-                .font(.headline)
+                .scaledFont(.headline)
                 .fontDesign(.rounded)
                 .foregroundStyle(AppTheme.homeInk)
 
             if vocabulary.isEmpty {
-                LazyVGrid(columns: [GridItem(.adaptive(minimum: 110), spacing: 10)], spacing: 10) {
+                LazyVGrid(columns: [GridItem(.adaptive(minimum: 110 * textScale), spacing: 10)], spacing: 10) {
                     ForEach(Self.placeholderWords, id: \.word) { item in
                         placeholderCard(item)
                     }
                     addWordCard
                 }
                 Text("These are just examples — share a word from Translate, or add your own, to replace them.")
-                    .font(.caption)
+                    .scaledFont(.caption)
                     .foregroundStyle(AppTheme.homeInkSoft)
             } else {
-                LazyVGrid(columns: [GridItem(.adaptive(minimum: 110), spacing: 10)], spacing: 10) {
+                LazyVGrid(columns: [GridItem(.adaptive(minimum: 110 * textScale), spacing: 10)], spacing: 10) {
                     ForEach(vocabulary.prefix(9)) { entry in
                         NavigationLink(value: entry) {
                             VStack(spacing: 4) {
                                 Text(entry.text)
-                                    .font(.subheadline.weight(.semibold))
+                                    .scaledFont(.subheadline.weight(.semibold))
                                     .foregroundStyle(AppTheme.homeInk)
                                     .lineLimit(1)
                                     .minimumScaleFactor(0.8)
                                 Text(subtitle(for: entry))
-                                    .font(.caption2)
+                                    .scaledFont(.caption2)
                                     .foregroundStyle(AppTheme.homeInkSoft)
                                     .lineLimit(2)
                                     .minimumScaleFactor(0.7)
@@ -338,12 +339,12 @@ struct HomeSummaryView: View {
     private func placeholderCard(_ item: PlaceholderWord) -> some View {
         VStack(spacing: 4) {
             Text(item.word)
-                .font(.subheadline.weight(.semibold))
+                .scaledFont(.subheadline.weight(.semibold))
                 .foregroundStyle(AppTheme.homeInk)
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)
             Text("\(item.gloss) · \(item.language.displayName)")
-                .font(.caption2)
+                .scaledFont(.caption2)
                 .foregroundStyle(AppTheme.homeInkSoft)
                 .lineLimit(2)
                 .minimumScaleFactor(0.7)
@@ -363,10 +364,10 @@ struct HomeSummaryView: View {
         } label: {
             VStack(spacing: 4) {
                 Image(systemName: "plus.circle.fill")
-                    .font(.title2)
+                    .scaledFont(.title2)
                     .foregroundStyle(AppTheme.coral)
                 Text("Add your own")
-                    .font(.caption2)
+                    .scaledFont(.caption2)
                     .foregroundStyle(AppTheme.inkSoft)
             }
             .padding(.vertical, 14)
@@ -409,7 +410,7 @@ struct SwipeToDeleteRow<Content: View>: View {
             Button(role: .destructive, action: onDelete) {
                 Label("Delete", systemImage: "trash")
                     .labelStyle(.iconOnly)
-                    .font(.title3)
+                    .scaledFont(.title3)
                     .foregroundStyle(.white)
                     .frame(width: deleteWidth)
                     .frame(maxHeight: .infinity)
