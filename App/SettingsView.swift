@@ -30,6 +30,7 @@ struct SettingsView: View {
                 #endif
             } header: {
                 Text("Appearance")
+                    .macScaledFont(.headline)
             }
 
             Section {
@@ -47,8 +48,10 @@ struct SettingsView: View {
                 }
             } header: {
                 Text("Speech Speed")
+                    .macScaledFont(.headline)
             } footer: {
                 Text("Applies everywhere text is read aloud — Samples transcripts, word pronunciations, and Vocabulary flashcards. You can also change it from the speed icon next to any speak button.")
+                    .macScaledFont(.footnote)
             }
 
             Section {
@@ -66,7 +69,7 @@ struct SettingsView: View {
                             VStack(alignment: .leading, spacing: 2) {
                                 Text("Connect Local Dictionary")
                                 Text(connectedDictionaries.map(\.language.displayName).joined(separator: ", "))
-                                    .font(.caption)
+                                    .scaledFont(.caption)
                                     .foregroundStyle(.secondary)
                                     .lineLimit(1)
                             }
@@ -80,6 +83,7 @@ struct SettingsView: View {
                 }
             } footer: {
                 Text("Add your own term definitions — useful for specialized vocabulary an on-device model might not know, and still works on devices without one. Connect a dictionary file from Files to bulk-import its terms instead of typing them in one at a time.")
+                    .macScaledFont(.footnote)
             }
 
             LanguageTogglesSection(searchText: languageSearchText, connectedDictionaries: connectedDictionaries)
@@ -88,7 +92,7 @@ struct SettingsView: View {
 
             Section {
                 Text(versionLabel)
-                    .font(.footnote)
+                    .scaledFont(.footnote)
                     .foregroundStyle(.secondary)
             }
         }
@@ -159,7 +163,7 @@ struct LanguageTogglesSection: View {
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(language.displayName)
                                 Text("Connected dictionary")
-                                    .font(.caption)
+                                    .scaledFont(.caption)
                                     .foregroundStyle(.secondary)
                             }
                         } else {
@@ -170,8 +174,10 @@ struct LanguageTogglesSection: View {
             }
         } header: {
             Text("Languages shown on import")
+                .macScaledFont(.headline)
         } footer: {
             Text("Turn off languages you don't use to simplify the picker. At least one must stay on. A language added by connecting a dictionary appears here too — turning it off hides it from the picker and pauses that dictionary's definitions without disconnecting it.")
+                .macScaledFont(.footnote)
         }
         .alert(
             "No On-Device Model",

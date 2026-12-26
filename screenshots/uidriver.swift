@@ -4,6 +4,7 @@
 //   uidriver <pid> size <w> <h> <x> <y>    place and size the main window
 //   uidriver <pid> window                  main window's CGWindowID
 //   uidriver <pid> scroll <points>       scroll the main window down (negative: up)
+//   uidriver <pid> keys <code>...          press keys by virtual key code
 //   uidriver <pid> click <text> [n]        click the nth element matching text
 import AppKit
 import ApplicationServices
@@ -62,14 +63,20 @@ case "window":
 case "click":
     var hits: [AXUIElement] = []
     walk(app) { e, _ in if label(e).contains(args[3]), frame(e).width > 0 { hits.append(e) } }
-    let n = args.count > 4 ? Int(args[4])! : 0
+    let n = args.count > 4 ? Int(args[4]) ?? 0 : 0
     guard n < hits.count else { print("not found:", args[3]); exit(1) }
-    let f = frame(hits[n]), c = CGPoint(x: f.midX, y: f.midY)
+    let f = frame(hits[n])
+    // "right" as the last argument clicks near the trailing edge, where a Form row shows its value.
+    let c = CGPoint(x: args.last == "right" ? f.maxX - 30 : f.midX, y: f.midY)
     for t in [CGEventType.mouseMoved, .leftMouseDown, .leftMouseUp] {
         CGEvent(mouseEventSource: nil, mouseType: t, mouseCursorPosition: c, mouseButton: .left)?.post(tap: .cghidEventTap)
         usleep(80_000)
     }
     print("clicked", label(hits[n]), f)
+case "keys":
+    for k in args[3...] {
+        for down in [true, false] { CGEvent(keyboardEventSource: nil, virtualKey: CGKeyCode(k)!, keyDown: down)?.post(tap: .cghidEventTap); usleep(80_000) }
+    }
 case "scroll":
     guard let w = (attr(app, "AXWindows") as? [AXUIElement])?.first else { exit(1) }
     let f = frame(w), c = CGPoint(x: f.midX, y: f.midY)

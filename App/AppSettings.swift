@@ -1,6 +1,5 @@
 import SwiftUI
 import AVFoundation
-import UIKit
 
 /// Small persisted app preferences, backed by UserDefaults via @AppStorage
 /// in the views that read/write them. Centralizing the keys and the
@@ -75,10 +74,9 @@ enum AppColorScheme: String, CaseIterable {
 }
 
 #if targetEnvironment(macCatalyst)
-/// Text size for the Mac app. A Mac has no Dynamic Type slider that reaches
-/// Catalyst apps, and Catalyst draws iPad-sized content at 77%, so the
-/// standard text styles come out small (17 pt body text shows at about 13).
-/// `smallest` is that unadjusted size; the default is two steps larger.
+/// Text size for the Mac app. Mac Catalyst has no Dynamic Type and draws
+/// iPad-sized content at 77%, so the standard text styles come out small
+/// (17 pt body text shows at about 13). `smallest` is that unadjusted size.
 enum MacTextSize: String, CaseIterable {
     case smallest
     case small
@@ -86,13 +84,13 @@ enum MacTextSize: String, CaseIterable {
     case large
     case largest
 
-    var contentSizeCategory: UIContentSizeCategory {
+    var scale: CGFloat {
         switch self {
-        case .smallest: return .large
-        case .small: return .extraLarge
-        case .standard: return .extraExtraLarge
-        case .large: return .extraExtraExtraLarge
-        case .largest: return .accessibilityMedium
+        case .smallest: return 1
+        case .small: return 1.12
+        case .standard: return 1.25
+        case .large: return 1.4
+        case .largest: return 1.65
         }
     }
 

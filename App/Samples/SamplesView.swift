@@ -185,7 +185,7 @@ struct SamplesView: View {
                         VStack(spacing: 12) {
                             ProgressView()
                             Text(isGeneratingSample ? "Generating sample…" : "Recognizing text…")
-                                .font(.subheadline)
+                                .scaledFont(.subheadline)
                                 .foregroundStyle(.secondary)
                         }
                         .padding(24)
@@ -329,9 +329,9 @@ struct SamplesView: View {
                         .foregroundStyle(sample.kind.tint)
                 }
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(sample.title).font(.headline)
+                    Text(sample.title).scaledFont(.headline)
                     Text(sample.subtitle)
-                        .font(.caption)
+                        .scaledFont(.caption)
                         .foregroundStyle(.secondary)
                 }
             }
@@ -384,8 +384,10 @@ struct SamplesView: View {
                     .pickerStyle(.inline)
                 } header: {
                     Text("What language is this recording in?")
+                        .macScaledFont(.headline)
                 } footer: {
                     Text("Picking the right language up front means transcription runs in that language from the start.")
+                        .macScaledFont(.footnote)
                 }
             }
             .safeAreaInset(edge: .bottom) {
@@ -443,8 +445,10 @@ struct SamplesView: View {
                     }
                 } header: {
                     Text("What language would you like the sample in?")
+                        .macScaledFont(.headline)
                 } footer: {
                     Text("A short, simple practice paragraph will be generated on-device — no recording or file needed. Only languages Apple's on-device model supports are listed. For other languages, add your own text, recording, or photo.")
+                        .macScaledFont(.footnote)
                 }
             }
             .safeAreaInset(edge: .bottom) {
@@ -486,6 +490,7 @@ struct SamplesView: View {
                     .pickerStyle(.inline)
                 } header: {
                     Text("What language will you be speaking?")
+                        .macScaledFont(.headline)
                 }
             }
             .safeAreaInset(edge: .bottom) {
@@ -523,10 +528,12 @@ struct SamplesView: View {
                     Text(pendingSharedImageFiles.isEmpty
                          ? "What language is this document in?"
                          : "What language is the text in?")
+                        .macScaledFont(.headline)
                 } footer: {
                     Text(pendingSharedImageFiles.isEmpty
                          ? "Text extracted from a shared PDF — picking the right language means it's tagged correctly from the start."
                          : "Text in a shared photo is read in the language you pick, so choosing the right one matters most for non-Latin scripts.")
+                        .macScaledFont(.footnote)
                 }
             }
             .safeAreaInset(edge: .bottom) {

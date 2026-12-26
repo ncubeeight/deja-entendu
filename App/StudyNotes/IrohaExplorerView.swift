@@ -49,7 +49,7 @@ struct IrohaExplorerView: View {
         ScrollView {
             VStack(spacing: 20) {
                 Text("Select a word to see the translation from your device's built-in language model")
-                    .font(.subheadline)
+                    .scaledFont(.subheadline)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
                     .padding(.horizontal, 24)
@@ -62,7 +62,7 @@ struct IrohaExplorerView: View {
                 .padding(.horizontal, 24)
 
                 Link("Japanese Iroha poem", destination: URL(string: "https://en.wikipedia.org/wiki/Iroha")!)
-                    .font(.footnote)
+                    .scaledFont(.footnote)
                     .padding(.top, 12)
 
                 usageGuidelines
@@ -77,7 +77,7 @@ struct IrohaExplorerView: View {
     private var usageGuidelines: some View {
         VStack(alignment: .leading, spacing: 14) {
             Text("Usage Guidelines:")
-                .font(.title2.bold())
+                .scaledFont(.title2.bold())
 
             Text("Déjà Entendu (\"Already heard\" in French) allows iOS, iPadOS and macOS versions of the app to translate, transcribe and create flash cards from images, recordings or sound samples on the device. You can be assured that any use of the on-device content analysis that Apple Intelligence performs stays private to you. No information on the usage of translation services is sent to Apple nor the developer.")
 
@@ -106,7 +106,7 @@ struct IrohaExplorerView: View {
 
             Text("We hope you enjoy learning more of the languages that inspire you through our apps!")
         }
-        .font(.body)
+        .scaledFont(.body)
         .padding(.horizontal, 24)
     }
 }
@@ -128,7 +128,7 @@ private struct WordToken: View {
 
     var body: some View {
         Text(word)
-            .font(.system(size: 20))
+            .scaledFont(.system(size: 20))
             .foregroundStyle(color)
             .padding(.horizontal, 3)
             .padding(.vertical, 2)
@@ -156,19 +156,19 @@ private struct WordToken: View {
             case .idle, .loading:
                 ProgressView()
                 Text("Looking up…")
-                    .font(.caption2)
+                    .scaledFont(.caption2)
                     .foregroundStyle(.secondary)
 
             case .ready(let gloss):
                 Label(gloss, systemImage: "sparkles")
-                    .font(.headline)
+                    .scaledFont(.headline)
                 Text("On-device definition")
-                    .font(.caption2)
+                    .scaledFont(.caption2)
                     .foregroundStyle(.secondary)
 
             case .failed(let reason):
                 Text(reason)
-                    .font(.caption)
+                    .scaledFont(.caption)
                     .multilineTextAlignment(.center)
                     .foregroundStyle(.secondary)
             }

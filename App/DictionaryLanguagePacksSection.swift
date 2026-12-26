@@ -54,8 +54,10 @@ struct DictionaryLanguagePacksSection: View {
             }
         } header: {
             Text("Dictionary Language Packs")
+                .macScaledFont(.headline)
         } footer: {
             Text("Download Apple's on-device dictionary for a language so Samples and Vocabulary can still offer definitions on devices without an on-device model. Packs only download when you tap one and confirm, and can be large.")
+                .macScaledFont(.footnote)
         }
         .task { await refreshAllStatuses() }
         .translationTask(configuration) { session in
@@ -118,7 +120,7 @@ struct DictionaryLanguagePacksSection: View {
             Spacer()
             if isDeviceOwnLanguage(language) {
                 Text("Default Dictionary")
-                    .font(.footnote)
+                    .scaledFont(.footnote)
                     .foregroundStyle(.secondary)
             } else {
                 switch statuses[language] {
@@ -128,7 +130,7 @@ struct DictionaryLanguagePacksSection: View {
                         .foregroundStyle(.green)
                 case .unsupported:
                     Text("Unavailable")
-                        .font(.footnote)
+                        .scaledFont(.footnote)
                         .foregroundStyle(.secondary)
                 case .supported, .none:
                     if pendingLanguage == language {

@@ -32,8 +32,10 @@ shot() { sleep 2; screencapture -x -o -l "$("$ui" $pid window)" "$out/$1.png"; "
 "$ui" $pid click 夜市; shot flashcard-plain
 "$ui" $pid click Settings; shot settings-top; "$ui" $pid scroll 640; shot settings
 # Change the text size live and check the other screens follow.
-"$ui" $pid scroll -2000; "$ui" $pid click "Text Size"; shot textsize-menu
-"$ui" $pid click Largest; shot settings-largest
+"$ui" $pid scroll -2000; "$ui" $pid click "Text Size" right; sleep 1
+"$ui" $pid dump | grep -i menu | tail -12; screencapture -x "$out/textsize-menu.png"
+"$ui" $pid click Largest || "$ui" $pid keys 125 125 36  # down, down, return
+shot settings-largest
 "$ui" $pid click Home; shot home-largest
 "$ui" $pid click Samples; sleep 1; "$ui" $pid click Samples; sleep 1
 "$ui" $pid click "Saturday at the market"; sleep 1; "$ui" $pid click demande; shot word-largest

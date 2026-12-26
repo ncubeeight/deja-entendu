@@ -87,8 +87,9 @@ extension View {
         #endif
     }
 
-    /// Applies the Mac text size chosen in Settings to this window. Does
-    /// nothing on iPhone and iPad, which follow the system's Dynamic Type.
+    /// Applies the Mac text size chosen in Settings to everything inside,
+    /// including sheets and popovers. Does nothing on iPhone and iPad, which
+    /// follow the system's Dynamic Type.
     @ViewBuilder
     func macTextSize() -> some View {
         #if targetEnvironment(macCatalyst)
@@ -97,46 +98,51 @@ extension View {
         self
         #endif
     }
+
+    /// Use instead of `font(_:)` so the text follows the Mac text size.
+    /// The same as `font(_:)` on iPhone and iPad.
+    func scaledFont(_ font: Font) -> some View {
+        modifier(ScaledFontModifier(font: font))
+    }
+
+    /// Scales text whose font a Form or List picks itself (section headers
+    /// and footers) on the Mac. Leaves it alone on iPhone and iPad.
+    @ViewBuilder
+    func macScaledFont(_ font: Font) -> some View {
+        #if targetEnvironment(macCatalyst)
+        scaledFont(font)
+        #else
+        self
+        #endif
+    }
+}
+
+extension EnvironmentValues {
+    /// How much larger than standard to draw text. Always 1 on iPhone and iPad.
+    @Entry var textScale: CGFloat = 1
+}
+
+private struct ScaledFontModifier: ViewModifier {
+    @Environment(\.textScale) private var textScale
+    let font: Font
+
+    func body(content: Content) -> some View {
+        content.font(textScale == 1 ? font : font.scaled(by: textScale))
+    }
 }
 
 #if targetEnvironment(macCatalyst)
+/// Mac Catalyst ignores Dynamic Type entirely (`dynamicTypeSize`, content size
+/// trait overrides and `ScaledMetric` all have no effect), so the size is
+/// applied by scaling each font: here for text with no font of its own, and
+/// through `scaledFont(_:)` for the rest.
 private struct MacTextSizeModifier: ViewModifier {
     @AppStorage(AppSettings.macTextSizeKey) private var textSize: MacTextSize = .standard
 
     func body(content: Content) -> some View {
-        content.background(SceneTextSize(category: textSize.contentSizeCategory))
-    }
-}
-
-/// Overrides the content size on the whole window scene rather than through
-/// SwiftUI's `dynamicTypeSize`, so sheets, popovers and navigation titles
-/// follow it as well as the main content.
-private struct SceneTextSize: UIViewRepresentable {
-    let category: UIContentSizeCategory
-
-    func makeUIView(context: Context) -> AnchorView {
-        let view = AnchorView()
-        view.isUserInteractionEnabled = false
-        return view
-    }
-
-    func updateUIView(_ view: AnchorView, context: Context) {
-        view.category = category
-    }
-
-    final class AnchorView: UIView {
-        var category: UIContentSizeCategory = .unspecified {
-            didSet { if category != oldValue { apply() } }
-        }
-
-        override func didMoveToWindow() {
-            super.didMoveToWindow()
-            apply()
-        }
-
-        private func apply() {
-            window?.windowScene?.traitOverrides.preferredContentSizeCategory = category
-        }
+        content
+            .environment(\.textScale, textSize.scale)
+            .environment(\.font, .body.scaled(by: textSize.scale))
     }
 }
 #endif

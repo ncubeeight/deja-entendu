@@ -44,13 +44,13 @@ struct VocabularyFlashcardView: View {
                 VStack(alignment: .leading, spacing: 4) {
                     HStack(spacing: 12) {
                         Text(entry.text)
-                            .font(.system(size: 40, weight: .bold))
+                            .scaledFont(.system(size: 40, weight: .bold))
 
                         Button {
                             speaker.speak(entry.text, language: entry.language)
                         } label: {
                             Image(systemName: "speaker.wave.2.fill")
-                                .font(.title2)
+                                .scaledFont(.title2)
                         }
                         .disabled(!isVoiceAvailable)
 
@@ -60,7 +60,7 @@ struct VocabularyFlashcardView: View {
 
                     if !isVoiceAvailable {
                         Text("Spoken pronunciation isn't available for \(entry.language?.displayName ?? "this term") on this device.")
-                            .font(.caption)
+                            .scaledFont(.caption)
                             .foregroundStyle(.secondary)
                     }
                 }
@@ -74,10 +74,10 @@ struct VocabularyFlashcardView: View {
                 if let customDefinition {
                     VStack(alignment: .leading, spacing: 4) {
                         Label("Your Definition", systemImage: "bookmark.fill")
-                            .font(.caption)
+                            .scaledFont(.caption)
                             .foregroundStyle(.secondary)
                         Text(customDefinition)
-                            .font(.title3)
+                            .scaledFont(.title3)
                     }
                     .padding(16)
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -93,7 +93,7 @@ struct VocabularyFlashcardView: View {
                 case .failed(let reason):
                     VStack(alignment: .leading, spacing: 12) {
                         Text(reason)
-                            .font(.subheadline)
+                            .scaledFont(.subheadline)
                             .foregroundStyle(.secondary)
 
                         // On-device generation needs Apple Intelligence
@@ -152,18 +152,18 @@ struct VocabularyFlashcardView: View {
             pronunciationBlock
 
             VStack(alignment: .leading, spacing: 4) {
-                Text("Translation").font(.caption).foregroundStyle(.secondary)
-                Text(details.translation).font(.title3)
+                Text("Translation").scaledFont(.caption).foregroundStyle(.secondary)
+                Text(details.translation).scaledFont(.title3)
             }
 
             VStack(alignment: .leading, spacing: 6) {
                 HStack(spacing: 8) {
-                    Text("Example").font(.caption).foregroundStyle(.secondary)
+                    Text("Example").scaledFont(.caption).foregroundStyle(.secondary)
                     Button {
                         speaker.speak(details.exampleSentence, language: entry.language)
                     } label: {
                         Image(systemName: "speaker.wave.2.fill")
-                            .font(.caption)
+                            .scaledFont(.caption)
                     }
                     .disabled(!isVoiceAvailable)
 
@@ -171,14 +171,14 @@ struct VocabularyFlashcardView: View {
                         .disabled(!isVoiceAvailable)
                 }
                 Text(highlighted(details.exampleSentence, term: entry.text))
-                    .font(.body)
+                    .scaledFont(.body)
                 Text(details.exampleTranslation)
-                    .font(.subheadline)
+                    .scaledFont(.subheadline)
                     .foregroundStyle(.secondary)
             }
 
             Label("On-device", systemImage: "sparkles")
-                .font(.caption2)
+                .scaledFont(.caption2)
                 .foregroundStyle(.secondary)
         }
     }
@@ -197,15 +197,15 @@ struct VocabularyFlashcardView: View {
     private var pronunciationBlock: some View {
         if let exact = PronunciationGuide.exact(for: entry.text, language: entry.language) {
             VStack(alignment: .leading, spacing: 4) {
-                Text("Pronunciation").font(.caption).foregroundStyle(.secondary)
-                Text(exact).font(.title3)
+                Text("Pronunciation").scaledFont(.caption).foregroundStyle(.secondary)
+                Text(exact).scaledFont(.title3)
             }
         } else if let romanization = PronunciationGuide.romanization(for: entry.text, language: entry.language) {
             VStack(alignment: .leading, spacing: 4) {
-                Text("Romanization").font(.caption).foregroundStyle(.secondary)
-                Text(romanization).font(.title3)
+                Text("Romanization").scaledFont(.caption).foregroundStyle(.secondary)
+                Text(romanization).scaledFont(.title3)
                 Text("Letter by letter, as written. Sounds can change in speech, so the speaker button is the reference.")
-                    .font(.caption2)
+                    .scaledFont(.caption2)
                     .foregroundStyle(.secondary)
             }
         }

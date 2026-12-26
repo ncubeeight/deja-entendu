@@ -126,6 +126,7 @@ struct ConnectLocalDictionaryView: View {
                 }
             } footer: {
                 Text("Every term in the file is tagged with this language. Once connected, it becomes the default for new Samples and is shown in Settings' language list, where you can turn it on and off. A language that isn't listed is added there for you.")
+                    .macScaledFont(.footnote)
             }
 
             Section {
@@ -136,6 +137,7 @@ struct ConnectLocalDictionaryView: View {
                 }
             } footer: {
                 Text("A PDF or plain-text dictionary from Files, iCloud Drive, or on your device — either a simple two-column word list, or a compiled dictionary with one entry per line.")
+                    .macScaledFont(.footnote)
             }
 
             if isParsing {
@@ -158,9 +160,9 @@ struct ConnectLocalDictionaryView: View {
                     Section("Preview") {
                         ForEach(parsedEntries.prefix(5)) { entry in
                             VStack(alignment: .leading, spacing: 2) {
-                                Text(entry.term).font(.body.weight(.semibold))
+                                Text(entry.term).scaledFont(.body.weight(.semibold))
                                 Text(entry.definition)
-                                    .font(.subheadline)
+                                    .scaledFont(.subheadline)
                                     .foregroundStyle(.secondary)
                                     .lineLimit(2)
                             }

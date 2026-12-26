@@ -99,7 +99,7 @@ struct TranscriptionRunnerView: View {
                         transcriptBlock(result: result)
                             .selectionContextMenu(preview: result.fullText, title: title, onSelect: enterSelection)
                         Text("Study notes unavailable: \(reason)")
-                            .font(.footnote)
+                            .scaledFont(.footnote)
                             .foregroundStyle(.secondary)
 
                     case .failed(let message):
@@ -123,10 +123,10 @@ struct TranscriptionRunnerView: View {
                     } label: {
                         HStack(spacing: 6) {
                             Text(title)
-                                .font(.headline)
+                                .scaledFont(.headline)
                                 .lineLimit(1)
                             Image(systemName: "pencil")
-                                .font(.subheadline)
+                                .scaledFont(.subheadline)
                                 .foregroundStyle(.tint)
                         }
                     }
@@ -226,7 +226,7 @@ struct TranscriptionRunnerView: View {
     @ViewBuilder
     private var selectionBlock: some View {
         Text("Drag to select text, or long-press a word. Tap Done to go back to tapping words for vocabulary.")
-            .font(.caption)
+            .scaledFont(.caption)
             .foregroundStyle(.secondary)
         SelectableTextView(
             sections: exportSections,
@@ -277,7 +277,7 @@ struct TranscriptionRunnerView: View {
     private func transcriptBlock(result: TranscriptionResult) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 12) {
-                Text("Transcript").font(.headline)
+                Text("Transcript").scaledFont(.headline)
                 Button {
                     if speaker.isSpeaking {
                         speaker.stop()
@@ -286,7 +286,7 @@ struct TranscriptionRunnerView: View {
                     }
                 } label: {
                     Image(systemName: speaker.isSpeaking ? "stop.circle.fill" : "speaker.wave.2.fill")
-                        .font(.title3)
+                        .scaledFont(.title3)
                 }
                 .disabled(!TextSpeaker.isVoiceAvailable(for: input.language))
                 .accessibilityLabel(speaker.isSpeaking ? "Stop speaking" : "Speak transcript")
@@ -296,11 +296,11 @@ struct TranscriptionRunnerView: View {
             }
             if !TextSpeaker.isVoiceAvailable(for: input.language) {
                 Text("Spoken audio isn't available for \(input.language.displayName) on this device.")
-                    .font(.caption)
+                    .scaledFont(.caption)
                     .foregroundStyle(.secondary)
             }
             Text("Tap a word to add it to your Vocabulary list.")
-                .font(.caption)
+                .scaledFont(.caption)
                 .foregroundStyle(.secondary)
 
             VStack(alignment: .leading, spacing: 14) {
@@ -344,10 +344,10 @@ struct TranscriptionRunnerView: View {
     @ViewBuilder
     private func studyNotesBlock(_ notes: StudyNotes) -> some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("Translation").font(.headline)
+            Text("Translation").scaledFont(.headline)
             Text(notes.englishTranslation)
 
-            Text("Key Vocabulary").font(.headline).padding(.top, 4)
+            Text("Key Vocabulary").scaledFont(.headline).padding(.top, 4)
             ForEach(notes.keyVocabulary, id: \.self) { word in
                 Text("• \(word)")
             }
@@ -438,7 +438,7 @@ private struct TranscriptWordToken: View {
     @ViewBuilder
     private var popoverContent: some View {
         VStack(spacing: 10) {
-            Text(word).font(.headline)
+            Text(word).scaledFont(.headline)
 
             switch glossState {
             case .loading:
@@ -446,7 +446,7 @@ private struct TranscriptWordToken: View {
                     .controlSize(.small)
             case .ready(let gloss):
                 Text(gloss)
-                    .font(.subheadline)
+                    .scaledFont(.subheadline)
                     .foregroundStyle(.secondary)
             case .failed:
                 EmptyView()
@@ -474,7 +474,7 @@ private struct TranscriptWordToken: View {
 
             if let addedEntry {
                 Label("Added to Vocabulary", systemImage: "checkmark.circle.fill")
-                    .font(.subheadline)
+                    .scaledFont(.subheadline)
                     .foregroundStyle(.green)
 
                 // Navigating straight from here (rather than via a
@@ -545,9 +545,9 @@ private extension View {
             }
         } preview: {
             VStack(alignment: .leading, spacing: 6) {
-                Text(title).font(.headline)
+                Text(title).scaledFont(.headline)
                 Text(preview)
-                    .font(.subheadline)
+                    .scaledFont(.subheadline)
                     .foregroundStyle(.secondary)
                     .lineLimit(4)
             }

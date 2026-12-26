@@ -22,7 +22,7 @@ struct SpeechPaceMenu: View {
             }
         } label: {
             Image(systemName: pace.systemImage)
-                .font(font)
+                .scaledFont(font)
         }
         .accessibilityLabel("Speech speed: \(pace.displayName)")
     }
