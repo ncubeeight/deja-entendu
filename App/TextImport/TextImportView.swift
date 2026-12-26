@@ -30,6 +30,7 @@ struct TextImportView: View {
                         isFileImporterPresented = true
                     } label: {
                         Label("Select PDF or Text File", systemImage: "doc.badge.plus")
+                            .macRowLabel()
                     }
                 } footer: {
                     Text("Text is extracted and filled in below, so you can review or edit it before saving.")

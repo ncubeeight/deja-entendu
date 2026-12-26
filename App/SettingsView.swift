@@ -45,6 +45,7 @@ struct SettingsView: View {
                     previewSpeaker.speak("This is how fast words will be read aloud.", language: .english)
                 } label: {
                     Label("Preview", systemImage: "speaker.wave.2.fill")
+                        .macRowLabel()
                 }
             } header: {
                 Text("Speech Speed")
@@ -59,6 +60,7 @@ struct SettingsView: View {
                     CustomGlossaryView()
                 } label: {
                     Label("Custom Glossary", systemImage: "character.book.closed")
+                        .macRowLabel()
                 }
 
                 Button {
@@ -77,8 +79,10 @@ struct SettingsView: View {
                             Image(systemName: "checkmark.circle.fill")
                                 .foregroundStyle(.green)
                         }
+                        .macRowLabel()
                     } else {
                         Label("Connect Local Dictionary", systemImage: "folder.badge.plus")
+                            .macRowLabel()
                     }
                 }
             } footer: {
@@ -248,6 +252,7 @@ struct ManageLanguagesLink: View {
             ManageLanguagesView()
         } label: {
             Label("Add or Remove Languages", systemImage: "globe")
+                .macRowLabel()
         }
     }
 }

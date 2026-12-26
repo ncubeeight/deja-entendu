@@ -222,7 +222,8 @@ struct VocabularyFlashcardView: View {
         else { return attributed }
 
         if let attributedRange = Range(range, in: attributed) {
-            attributed[attributedRange].font = .body.bold()
+            // Bold without naming a font, so it keeps the sentence's own size.
+            attributed[attributedRange].inlinePresentationIntent = .stronglyEmphasized
             attributed[attributedRange].foregroundColor = .accentColor
         }
         return attributed

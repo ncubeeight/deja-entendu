@@ -33,7 +33,6 @@ shot() { sleep 2; screencapture -x -o -l "$("$ui" $pid window)" "$out/$1.png"; "
 "$ui" $pid click Settings; shot settings-top; "$ui" $pid scroll 640; shot settings
 # Change the text size live and check the other screens follow.
 "$ui" $pid scroll -2000; "$ui" $pid click "Text Size" right; sleep 1
-"$ui" $pid dump | grep -i menu | tail -12; screencapture -x "$out/textsize-menu.png"
 "$ui" $pid click Largest || "$ui" $pid keys 125 125 36  # down, down, return
 shot settings-largest
 "$ui" $pid click Home; shot home-largest

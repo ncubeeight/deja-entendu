@@ -115,6 +115,18 @@ extension View {
         self
         #endif
     }
+
+    /// For a Label that is a whole Form row. The built-in style gives the
+    /// icon a fixed-width column on the Mac, which large text overruns.
+    /// Does nothing on iPhone and iPad.
+    @ViewBuilder
+    func macRowLabel() -> some View {
+        #if targetEnvironment(macCatalyst)
+        labelStyle(MacRowLabelStyle())
+        #else
+        self
+        #endif
+    }
 }
 
 extension EnvironmentValues {
@@ -132,6 +144,17 @@ private struct ScaledFontModifier: ViewModifier {
 }
 
 #if targetEnvironment(macCatalyst)
+private struct MacRowLabelStyle: LabelStyle {
+    @Environment(\.textScale) private var textScale
+
+    func makeBody(configuration: Configuration) -> some View {
+        HStack(spacing: 10) {
+            configuration.icon.frame(minWidth: 26 * textScale)
+            configuration.title
+        }
+    }
+}
+
 /// Mac Catalyst ignores Dynamic Type entirely (`dynamicTypeSize`, content size
 /// trait overrides and `ScaledMetric` all have no effect), so the size is
 /// applied by scaling each font: here for text with no font of its own, and

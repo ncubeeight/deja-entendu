@@ -134,6 +134,7 @@ struct ConnectLocalDictionaryView: View {
                     isFileImporterPresented = true
                 } label: {
                     Label(fileName ?? "Select Dictionary File", systemImage: "doc.badge.plus")
+                        .macRowLabel()
                 }
             } footer: {
                 Text("A PDF or plain-text dictionary from Files, iCloud Drive, or on your device — either a simple two-column word list, or a compiled dictionary with one entry per line.")

@@ -41,6 +41,7 @@ struct ImageImportView: View {
                             ingestedSample == nil ? "Choose Photo" : "Choose a Different Photo",
                             systemImage: "photo.badge.plus"
                         )
+                            .macRowLabel()
                     }
                 }
 
